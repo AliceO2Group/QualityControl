@@ -18,6 +18,8 @@
 
 #include "QualityControl/QcInfoLogger.h"
 #include "QualityControl/MonitorObjectCollection.h"
+#include "QualityControl/QCInputsAdapters.h"
+
 #include <Common/Exceptions.h>
 #include <TObjArray.h>
 
@@ -34,6 +36,7 @@ namespace o2::quality_control::core
 
 const std::string ObjectsManager::gDrawOptionsKey = "drawOptions";
 const std::string ObjectsManager::gDisplayHintsKey = "displayHints";
+const std::string ObjectsManager::gPaletteKey = "palette";
 
 ObjectsManager::ObjectsManager(std::string taskName, std::string taskClass, std::string detectorName, int parallelTaskID)
   : mTaskName(std::move(taskName)), mTaskClass(std::move(taskClass)), mDetectorName(std::move(detectorName))
@@ -203,8 +206,22 @@ void ObjectsManager::setDisplayHint(TObject* obj, const std::string& hints)
     ILOG(Warning, Support) << "A nullptr provided to ObjectManager::setDisplayHint" << ENDM;
     return;
   }
-  MonitorObject* mo = getMonitorObject(obj->GetName());
-  mo->addOrUpdateMetadata(gDisplayHintsKey, hints);
+  setDisplayHint(obj->GetName(), hints);
+}
+
+void ObjectsManager::setPalette(const std::string& objectName, int palette)
+{
+  MonitorObject* mo = getMonitorObject(objectName);
+  mo->addOrUpdateMetadata(gPaletteKey, to_string(palette));
+}
+
+void ObjectsManager::setPalette(TObject* obj, int palette)
+{
+  if (!obj) {
+    ILOG(Warning, Support) << "A nullptr provided to ObjectManager::setDisplayHint" << ENDM;
+    return;
+  }
+  setPalette(obj->GetName(), palette);
 }
 
 void ObjectsManager::setValidity(ValidityInterval validityInterval)

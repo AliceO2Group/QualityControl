@@ -69,6 +69,7 @@ class ObjectsManager
 
   static const std::string gDrawOptionsKey;
   static const std::string gDisplayHintsKey;
+  static const std::string gPaletteKey;
 
   /**
    * Start publishing the object obj, i.e. it will be pushed forward in the workflow at regular intervals.
@@ -182,6 +183,9 @@ class ObjectsManager
    * See setDisplayHint(const std::string& objectName, const std::string& hints).
    */
   void setDisplayHint(TObject* obj, const std::string& hints);
+
+  void setPalette(const std::string& objectName, int palette);
+  void setPalette(TObject* obj, int palette);
 
   /**
    * Get the number of objects that have been published.
