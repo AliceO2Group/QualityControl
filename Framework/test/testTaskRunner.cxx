@@ -112,7 +112,7 @@ TEST_CASE("test_task_runner")
   std::unique_ptr<ConfigParamStore> store = make_unique<ConfigParamStore>(std::move(options), std::move(retr));
   ConfigParamRegistry cfReg(std::move(store));
   ServiceRegistry sReg;
-  InitContext initContext{ cfReg, sReg };
+  InitContext initContext{ cfReg, ServiceRegistryRef{ sReg, ServiceRegistry::globalDeviceSalt() } };
   qcTask.init(initContext);
 }
 

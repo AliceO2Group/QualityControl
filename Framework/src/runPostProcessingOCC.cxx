@@ -97,7 +97,7 @@ class PostProcessingOCCStateMachine : public RuntimeControlledObject
     bool success = true;
     try {
       o2::framework::ServiceRegistry registry;
-      mRunner->start(registry);
+      mRunner->start(o2::framework::ServiceRegistryRef{ registry, o2::framework::ServiceRegistry::globalDeviceSalt() });
     } catch (const std::exception& ex) {
       ILOG(Error, Support) << "Exception caught: " << ex.what() << ENDM;
       success = false;
@@ -119,7 +119,7 @@ class PostProcessingOCCStateMachine : public RuntimeControlledObject
     bool success = true;
     try {
       o2::framework::ServiceRegistry registry;
-      mRunner->stop(registry);
+      mRunner->stop(o2::framework::ServiceRegistryRef{ registry, o2::framework::ServiceRegistry::globalDeviceSalt() });
     } catch (const std::exception& ex) {
       ILOG(Error, Support) << "Exception caught: " << ex.what() << ENDM;
       success = false;

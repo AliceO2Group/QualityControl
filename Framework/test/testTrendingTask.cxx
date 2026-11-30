@@ -210,7 +210,7 @@ TEST_CASE("test_trending_task", "[ccdb]")
     }
 
     // test initialize()
-    REQUIRE_NOTHROW(task.initialize({ TriggerType::UserOrControl, true, { 0, "NONE", "", "", "qc" }, 1 }, services));
+    REQUIRE_NOTHROW(task.initialize({ TriggerType::UserOrControl, true, { 0, "NONE", "", "", "qc" }, 1 }, ServiceRegistryRef{ services, ServiceRegistry::globalDeviceSalt() }));
     REQUIRE(objectManager->getNumberPublishedObjects() == 1);
     auto treeMO = objectManager->getMonitorObject(trendingTaskName);
     REQUIRE(treeMO != nullptr);
@@ -219,9 +219,9 @@ TEST_CASE("test_trending_task", "[ccdb]")
     REQUIRE(tree->GetEntries() == 0);
 
     // test update()
-    task.update({ TriggerType::NewObject, false, { 0, "NONE", "", "", "qc", { 2, 100000 } }, 100000 - 1 }, services);
+    task.update({ TriggerType::NewObject, false, { 0, "NONE", "", "", "qc", { 2, 100000 } }, 100000 - 1 }, ServiceRegistryRef{ services, ServiceRegistry::globalDeviceSalt() });
     objectManager->stopPublishing(PublicationPolicy::Once);
-    task.update({ TriggerType::NewObject, false, { 0, "NONE", "", "", "qc", { 100000, 200000 } }, 200000 - 1 }, services);
+    task.update({ TriggerType::NewObject, false, { 0, "NONE", "", "", "qc", { 100000, 200000 } }, 200000 - 1 }, ServiceRegistryRef{ services, ServiceRegistry::globalDeviceSalt() });
     REQUIRE(objectManager->getNumberPublishedObjects() == 1);
     REQUIRE(tree->GetEntries() == 0);
   }
@@ -277,7 +277,7 @@ TEST_CASE("test_trending_task", "[ccdb]")
   REQUIRE_NOTHROW(task.configure(config));
 
   // test initialize()
-  REQUIRE_NOTHROW(task.initialize({ TriggerType::UserOrControl, true, { 0, "NONE", "", "", "qc" }, 1 }, services));
+  REQUIRE_NOTHROW(task.initialize({ TriggerType::UserOrControl, true, { 0, "NONE", "", "", "qc" }, 1 }, ServiceRegistryRef{ services, ServiceRegistry::globalDeviceSalt() }));
   REQUIRE(objectManager->getNumberPublishedObjects() == 1);
   auto treeMO = objectManager->getMonitorObject(trendingTaskName);
   REQUIRE(treeMO != nullptr);
@@ -286,9 +286,9 @@ TEST_CASE("test_trending_task", "[ccdb]")
   REQUIRE(tree->GetEntries() == 0);
 
   // test update()
-  task.update({ TriggerType::NewObject, false, { 0, "NONE", "", "", "qc", { 2, 100000 } }, 100000 - 1 }, services);
+  task.update({ TriggerType::NewObject, false, { 0, "NONE", "", "", "qc", { 2, 100000 } }, 100000 - 1 }, ServiceRegistryRef{ services, ServiceRegistry::globalDeviceSalt() });
   objectManager->stopPublishing(PublicationPolicy::Once);
-  task.update({ TriggerType::NewObject, false, { 0, "NONE", "", "", "qc", { 100000, 200000 } }, 200000 - 1 }, services);
+  task.update({ TriggerType::NewObject, false, { 0, "NONE", "", "", "qc", { 100000, 200000 } }, 200000 - 1 }, ServiceRegistryRef{ services, ServiceRegistry::globalDeviceSalt() });
   REQUIRE(objectManager->getNumberPublishedObjects() == 3);
   REQUIRE(tree->GetEntries() == 2);
   auto varexp = "testHistoTrending.mean:testHistoTrending.entries:" + checkName + ".level";
@@ -319,7 +319,7 @@ TEST_CASE("test_trending_task", "[ccdb]")
   objectManager->stopPublishing(PublicationPolicy::Once);
 
   // test finalize()
-  REQUIRE_NOTHROW(task.finalize({ TriggerType::UserOrControl, true }, services));
+  REQUIRE_NOTHROW(task.finalize({ TriggerType::UserOrControl, true }, ServiceRegistryRef{ services, ServiceRegistry::globalDeviceSalt() }));
   REQUIRE(objectManager->getNumberPublishedObjects() == 3);
   REQUIRE(tree->GetEntries() == 2);
   objectManager->stopPublishing(PublicationPolicy::Once);

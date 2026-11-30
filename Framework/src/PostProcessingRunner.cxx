@@ -281,7 +281,7 @@ void PostProcessingRunner::doInitialize(const Trigger& trigger)
 {
   ILOG(Info, Support) << "Initializing the user task due to trigger '" << trigger << "'" << ENDM;
 
-  mTask->initialize(trigger, mServices);
+  mTask->initialize(trigger, framework::ServiceRegistryRef{ mServices, framework::ServiceRegistry::globalDeviceSalt() });
   updateValidity(trigger);
   mTaskState = TaskState::Running;
 
@@ -296,7 +296,7 @@ void PostProcessingRunner::doInitialize(const Trigger& trigger)
 void PostProcessingRunner::doUpdate(const Trigger& trigger)
 {
   ILOG(Info, Support) << "Updating the user task due to trigger '" << trigger << "'" << ENDM;
-  mTask->update(trigger, mServices);
+  mTask->update(trigger, framework::ServiceRegistryRef{ mServices, framework::ServiceRegistry::globalDeviceSalt() });
   updateValidity(trigger);
 
   if (mActivity.mValidity.isValid()) {
@@ -314,7 +314,7 @@ void PostProcessingRunner::doFinalize(const Trigger& trigger)
     return;
   }
   ILOG(Info, Support) << "Finalizing the user task due to trigger '" << trigger << "'" << ENDM;
-  mTask->finalize(trigger, mServices);
+  mTask->finalize(trigger, framework::ServiceRegistryRef{ mServices, framework::ServiceRegistry::globalDeviceSalt() });
   updateValidity(trigger);
 
   if (mActivity.mValidity.isValid()) {

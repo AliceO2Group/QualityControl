@@ -79,10 +79,10 @@ TEST_CASE("PostProcessingInterface_test_factory")
 
   o2::framework::ServiceRegistry services;
 
-  task.initialize({ TriggerType::No }, services);
+  task.initialize({ TriggerType::No }, o2::framework::ServiceRegistryRef{ services, o2::framework::ServiceRegistry::globalDeviceSalt() });
   CHECK(task.test == 2);
-  task.update({ TriggerType::No }, services);
+  task.update({ TriggerType::No }, o2::framework::ServiceRegistryRef{ services, o2::framework::ServiceRegistry::globalDeviceSalt() });
   CHECK(task.test == 3);
-  task.finalize({ TriggerType::No }, services);
+  task.finalize({ TriggerType::No }, o2::framework::ServiceRegistryRef{ services, o2::framework::ServiceRegistry::globalDeviceSalt() });
   CHECK(task.test == 4);
 }
