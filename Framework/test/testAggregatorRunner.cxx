@@ -63,7 +63,7 @@ TEST_CASE("test_aggregator_runner")
   std::unique_ptr<ConfigParamStore> store = make_unique<ConfigParamStore>(std::move(options), std::move(retr));
   ConfigParamRegistry cfReg(std::move(store));
   ServiceRegistry sReg;
-  InitContext initContext{ cfReg, sReg };
+  InitContext initContext{ cfReg, ServiceRegistryRef{ sReg, ServiceRegistry::globalDeviceSalt() } };
   aggregatorRunner.init(initContext);
 
   CHECK(aggregatorRunner.getDeviceName() == "qc-aggregator");

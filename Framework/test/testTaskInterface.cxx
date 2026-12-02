@@ -150,7 +150,7 @@ TEST_CASE("test_invoke_all_TaskRunnerConfig_methods")
 
   auto options = createDummyRegistry();
   ServiceRegistry services;
-  InitContext ctx(options, services);
+  InitContext ctx(options, ServiceRegistryRef{ services, ServiceRegistry::globalDeviceSalt() });
   testTask.initialize(ctx);
   CHECK(testTask.test == 1);
 

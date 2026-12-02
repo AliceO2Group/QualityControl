@@ -85,7 +85,7 @@ int main(int argc, const char* argv[])
       runner.runOverTimestamps(vm["timestamps"].as<std::vector<uint64_t>>());
     } else {
       // running the PP task with an event loop
-      runner.start({ registry });
+      runner.start(o2::framework::ServiceRegistryRef{ registry, ServiceRegistry::globalDeviceSalt() });
 
       Timer timer;
       timer.reset(periodUs);
@@ -96,7 +96,7 @@ int main(int argc, const char* argv[])
         usleep(1000000.0 * timer.getRemainingTime());
       }
     }
-    runner.stop({ registry });
+    runner.stop(o2::framework::ServiceRegistryRef{ registry, ServiceRegistry::globalDeviceSalt() });
     return 0;
   } catch (const bpo::error& ex) {
     ILOG(Error, Ops) << "Exception caught: " << ex.what() << ENDM;
