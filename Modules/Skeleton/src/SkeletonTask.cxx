@@ -29,6 +29,17 @@ SkeletonTask::~SkeletonTask()
 {
 }
 
+void SkeletonTask::configure(const Activity& activity)
+{
+  // THIS FUNCTION BODY IS AN EXAMPLE. PLEASE REMOVE EVERYTHING YOU DO NOT NEED.
+  // This method is called whenever CustomParameters are set, before initialize().
+  // The activity provides, among others, the run type and the beam type, which allows to pick the right custom parameters.
+
+  // Example of retrieving a custom parameter for the current activity (run type and beam type)
+  std::string parameter = mCustomParameters.atOrDefaultValue("myOwnKey", "default", activity);
+  ILOG(Debug, Devel) << "SkeletonTask configured, myOwnKey: " << parameter << ENDM;
+}
+
 void SkeletonTask::initialize(o2::framework::InitContext& /*ctx*/)
 {
   // THIS FUNCTION BODY IS AN EXAMPLE. PLEASE REMOVE EVERYTHING YOU DO NOT NEED.

@@ -34,6 +34,17 @@ std::map<std::string, core::Quality> AggregatorInterface::aggregate(const core::
   return {};
 }
 
+void AggregatorInterface::configure(const Activity& activity)
+{
+  // calls the legacy variant, so that user code overriding only that one keeps working
+  configure();
+}
+
+void AggregatorInterface::configure()
+{
+  // noop, override it if you want.
+}
+
 void AggregatorInterface::startOfActivity(const Activity& activity)
 {
   // noop, override it if you want.

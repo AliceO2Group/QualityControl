@@ -56,7 +56,7 @@ class DummyActor : public Actor<DummyActor>
   explicit DummyActor(const ServicesConfig& cfg) : Actor<DummyActor>(cfg) {}
   ~DummyActor() = default;
 
-  void onInit(InitContext&)
+  void onInit(InitContext&, const Activity&)
   {
     LOG(info) << "onInit called";
     if (mLastEvent != sEventCreated) {

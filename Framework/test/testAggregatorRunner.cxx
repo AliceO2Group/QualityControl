@@ -94,7 +94,7 @@ TEST_CASE("test_aggregator_onAnyNonZero")
   auto MyAggregatorBConfig = std::find_if(aggregatorConfigs.begin(), aggregatorConfigs.end(), [](const auto& cfg) { return cfg.name == "MyAggregatorB"; });
   REQUIRE(MyAggregatorBConfig != aggregatorConfigs.end());
   auto aggregator = make_shared<Aggregator>(*MyAggregatorBConfig);
-  aggregator->init();
+  aggregator->init(Activity());
 
   QualityObjectsMapType qoMap;
   qoMap["checkAll"] = make_shared<QualityObject>(Quality::Good, "checkAll");
@@ -113,7 +113,7 @@ TEST_CASE("test_aggregator_quality_filter")
   auto myAggregatorBConfig = std::find_if(aggregatorConfigs.begin(), aggregatorConfigs.end(), [](const auto& cfg) { return cfg.name == "MyAggregatorB"; });
   REQUIRE(myAggregatorBConfig != aggregatorConfigs.end());
   auto aggregator = make_shared<Aggregator>(*myAggregatorBConfig);
-  aggregator->init();
+  aggregator->init(Activity());
 
   // empty list -> Good
   QualityObjectsMapType qoMap;
@@ -173,7 +173,7 @@ TEST_CASE("test_aggregator_activity_propagation")
   auto myAggregatorCConfig = std::find_if(aggregatorConfigs.begin(), aggregatorConfigs.end(), [](const auto& cfg) { return cfg.name == "MyAggregatorC"; });
   REQUIRE(myAggregatorCConfig != aggregatorConfigs.end());
   auto aggregator = make_shared<Aggregator>(*myAggregatorCConfig);
-  aggregator->init();
+  aggregator->init(Activity());
   Activity defaultActivity{ 123, "PHYSICS", "LHC34b", "apass4", "qc", { 34, 54 }, "proton - mouton" };
 
   // empty list -> Good
@@ -204,7 +204,7 @@ TEST_CASE("test_aggregator_cycle")
   auto MyAggregatorBConfig = std::find_if(aggregatorConfigs.begin(), aggregatorConfigs.end(), [](const auto& cfg) { return cfg.name == "MyAggregatorB"; });
   REQUIRE(MyAggregatorBConfig != aggregatorConfigs.end());
   auto aggregator = make_shared<Aggregator>(*MyAggregatorBConfig);
-  aggregator->init();
+  aggregator->init(Activity());
 
   QualityObjectsMapType qoMap;
   auto qo1 = make_shared<QualityObject>(Quality::Good, "checkAll");

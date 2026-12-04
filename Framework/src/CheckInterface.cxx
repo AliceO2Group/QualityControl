@@ -37,6 +37,12 @@ core::Quality CheckInterface::check(const core::QCInputs& data)
   return core::Quality{};
 };
 
+void CheckInterface::configure(const core::Activity& activity)
+{
+  // calls the legacy variant, so that user code overriding only that one keeps working
+  configure();
+}
+
 void CheckInterface::configure()
 {
   // noop, override it if you want.

@@ -48,7 +48,7 @@ class DummyActor : public Actor<DummyActor>
  public:
   explicit DummyActor(const ServicesConfig& cfg) : Actor<DummyActor>(cfg) {}
 
-  void onInit(framework::InitContext&) {}
+  void onInit(framework::InitContext&, const Activity&) {}
   void onProcess(framework::ProcessingContext&) {}
 };
 
@@ -92,7 +92,7 @@ class UnrequestedAccessActor : public Actor<UnrequestedAccessActor>
     static_assert(!(requires(T& t) { t.getCCDB(); }));
   }
 
-  void onInit(framework::InitContext&)
+  void onInit(framework::InitContext&, const Activity&)
   {
     assertNoAccessToServices<UnrequestedAccessActor>();
   }

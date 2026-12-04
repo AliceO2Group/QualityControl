@@ -42,8 +42,14 @@ class PostProcessingInterface : public core::UserCodeInterface
 
   /// \brief Configure the task with custom parameters, optional for PostProcessingInterface
   ///
-  /// Users can use this method to configure their task with custom parameters
+  /// This is the recommended method to override. The activity (e.g. run type and beam type) is provided so that
+  /// the custom parameters for the right run and beam type can be selected, e.g. with mCustomParameters.at("key", activity).
+  /// For tasks running outside of DPL, the activity comes from the configuration file.
   /// It is called each time mCustomParameters is updated, including the first time it is read.
+  virtual void configure(const core::Activity& activity) override;
+
+  /// \brief Legacy variant of configure(const Activity&), which does not receive the activity.
+  /// It is still called by the default implementation of configure(const Activity&), so existing code keeps working.
   virtual void configure() override;
 
   /// \brief Configuration of a post-processing task.

@@ -88,6 +88,8 @@ void TaskRunner::init(InitContext& iCtx)
   ILOG(Info, Devel) << "Initializing TaskRunner" << ENDM;
 
   printTaskConfig();
+  const auto activity = computeActivity(iCtx.services(), mTaskConfig.fallbackActivity);
+
   Bookkeeping::getInstance().init(mTaskConfig.bookkeepingUrl);
 
   // registering state machine callbacks
@@ -124,6 +126,7 @@ void TaskRunner::init(InitContext& iCtx)
   mTask->setMonitoring(mCollector);
   mTask->setGlobalTrackingDataRequest(mTaskConfig.globalTrackingDataRequest);
   mTask->setDatabase(mTaskConfig.repository);
+  mTask->setCustomParameters(mTaskConfig.customParameters, activity);
 
   // load config params
   if (!ConfigParamGlo::keyValues.empty()) {

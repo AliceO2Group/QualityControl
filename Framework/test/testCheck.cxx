@@ -88,7 +88,7 @@ TEST_CASE("test_check_empty_mo")
   std::string configFilePath = std::string("json://") + getTestDataDirectory() + "testSharedConfig.json";
 
   Check check(getCheckConfig(configFilePath, "singleCheck"));
-  check.init();
+  check.init(Activity());
   check.startOfActivity(Activity());
 
   {
@@ -115,7 +115,7 @@ TEST_CASE("test_check_invoke_check")
   std::string configFilePath = std::string("json://") + getTestDataDirectory() + "testSharedConfig.json";
 
   Check check(getCheckConfig(configFilePath, "singleCheck"));
-  check.init();
+  check.init(Activity());
   check.startOfActivity(Activity());
 
   std::map<std::string, std::shared_ptr<MonitorObject>> moMap{
@@ -131,7 +131,7 @@ TEST_CASE("test_check_postprocessing")
   std::string configFilePath = std::string("json://") + getTestDataDirectory() + "testSharedConfig.json";
 
   Check check(getCheckConfig(configFilePath, "checkAnyPP"));
-  check.init();
+  check.init(Activity());
   check.startOfActivity(Activity());
 
   std::map<std::string, std::shared_ptr<MonitorObject>> moMap{
@@ -165,7 +165,7 @@ TEST_CASE("test_check_activity")
   moMap["abcTask/test1"]->setActivity({ 300000, "PHYSICS", "LHC22a", "spass", "qc", { 1, 10 }, "pp" });
   moMap["abcTask/test2"]->setActivity({ 300000, "PHYSICS", "LHC22a", "spass", "qc", { 5, 15 }, "pp" });
 
-  check.init();
+  check.init(Activity());
   check.startOfActivity(Activity());
   auto qos = check.check(moMap);
 

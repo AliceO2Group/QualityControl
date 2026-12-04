@@ -84,7 +84,14 @@ class CheckInterface : public core::UserCodeInterface
   virtual void endOfActivity(const core::Activity& activity);   // not fully abstract because we don't want to change all the existing subclasses
 
  protected:
-  /// \brief Called each time mCustomParameters is updated.
+  /// \brief Configure the object, called each time mCustomParameters is updated (including the first time).
+  ///
+  /// This is the recommended method to override. The activity (e.g. run type and beam type) is provided so that
+  /// the custom parameters for the right run and beam type can be selected, e.g. with mCustomParameters.at("key", activity).
+  virtual void configure(const core::Activity& activity) override;
+
+  /// \brief Legacy variant of configure(const Activity&), which does not receive the activity.
+  /// It is still called by the default implementation of configure(const Activity&), so existing code keeps working.
   virtual void configure() override;
 
   /// \brief Retrieve a reference plot at the provided path, matching the give activity and for the provided run.

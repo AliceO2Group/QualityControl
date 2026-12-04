@@ -25,9 +25,14 @@ using namespace std;
 namespace o2::quality_control::core
 {
 
-void UserCodeInterface::setCustomParameters(const CustomParameters& parameters)
+void UserCodeInterface::setCustomParameters(const CustomParameters& parameters, const Activity& activity)
 {
   mCustomParameters = parameters;
+  configure(activity);
+}
+
+void UserCodeInterface::configure(const Activity& activity)
+{
   configure();
 }
 

@@ -37,7 +37,7 @@ TEST_CASE("test_checks")
   MeanIsAbove check;
   CustomParameters customParameters;
   customParameters["meanThreshold"] = "1.0";
-  check.setCustomParameters(customParameters);
+  check.setCustomParameters(customParameters, Activity());
   Quality quality = check.check(&moMap);
   CHECK(quality == Quality::Bad);
 

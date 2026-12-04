@@ -61,7 +61,7 @@ class Check
    * \brief Initialize the check state
    * Expected to run in the init phase of the FairDevice
    */
-  void init();
+  void init(const core::Activity& activity);
   void reset();
 
   core::QualityObjectsType check(std::map<std::string, std::shared_ptr<o2::quality_control::core::MonitorObject>>& moMap);

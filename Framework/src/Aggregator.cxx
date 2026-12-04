@@ -45,7 +45,7 @@ Aggregator::Aggregator(AggregatorConfig configuration) : mAggregatorConfig(std::
 {
 }
 
-void Aggregator::init()
+void Aggregator::init(const core::Activity& activity)
 {
   try {
     ILOG(Info, Devel) << "Instantiating the user code for aggregator " << mAggregatorConfig.name
@@ -53,7 +53,7 @@ void Aggregator::init()
     mAggregatorInterface =
       root_class_factory::create<AggregatorInterface>(mAggregatorConfig.moduleName, mAggregatorConfig.className);
     mAggregatorInterface->setName(mAggregatorConfig.name);
-    mAggregatorInterface->setCustomParameters(mAggregatorConfig.customParameters);
+    mAggregatorInterface->setCustomParameters(mAggregatorConfig.customParameters, activity);
     mAggregatorInterface->setCcdbUrl(mAggregatorConfig.ccdbUrl);
     mAggregatorInterface->setDatabase(mAggregatorConfig.repository);
     mAggregatorInterface->configure();

@@ -111,7 +111,7 @@ TEST_CASE("UserCodeInterface_test_invoke_all_methods", "[ccdb]")
   // setting custom parameters should configure
   CustomParameters customParameters;
   customParameters["test"] = "asdf";
-  testInterface.setCustomParameters(customParameters);
+  testInterface.setCustomParameters(customParameters, Activity());
   CHECK(testInterface.configured == true);
   CHECK(testInterface.get("test") == "asdf");
 

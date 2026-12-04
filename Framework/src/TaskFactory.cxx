@@ -26,7 +26,6 @@ TaskInterface* TaskFactory::create(const TaskRunnerConfig& taskConfig, std::shar
   auto* result = root_class_factory::create<TaskInterface>(taskConfig.moduleName, taskConfig.className);
   result->setName(taskConfig.name);
   result->setObjectsManager(objectsManager);
-  result->setCustomParameters(taskConfig.customParameters);
   result->setCcdbUrl(taskConfig.ccdbUrl);
 
   return result;
