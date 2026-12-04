@@ -41,7 +41,7 @@ class LateTaskRunner : public Actor<LateTaskRunner>
 
   void onStart(framework::ServiceRegistryRef services, const Activity& activity);
   void onStop(framework::ServiceRegistryRef services, const Activity& activity);
-  void onInit(framework::InitContext& iCtx);
+  void onInit(framework::InitContext& iCtx, const Activity& activity);
   void onProcess(framework::ProcessingContext& pCtx);
   void onEndOfStream(framework::EndOfStreamContext& eosContext, const Activity& activity);
 

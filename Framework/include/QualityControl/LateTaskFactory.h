@@ -45,8 +45,7 @@ class LateTaskFactory
   {
     auto* result = root_class_factory::create<LateTaskInterface>(taskConfig.moduleName, taskConfig.className);
     result->setName(taskConfig.name);
-    result->setObjectsManager(objectsManager);
-    result->setCustomParameters(taskConfig.customParameters);
+    result->setObjectsManager(objectsManager); // fixme: we do it twice, here and in LateTaskRunner. pick one
     result->setCcdbUrl(taskConfig.ccdbUrl);
 
     return result;

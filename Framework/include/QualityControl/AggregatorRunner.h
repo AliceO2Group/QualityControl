@@ -142,7 +142,7 @@ class AggregatorRunner : public framework::Task
   void initDatabase();
   void initMonitoring();
   void initLibraries();
-  void initAggregators();
+  void initAggregators(const core::Activity& activity);
 
   /**
    * Reorder the aggregators stored in mAggregators.

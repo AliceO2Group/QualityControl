@@ -113,7 +113,7 @@ void PostProcessingRunner::init(const PostProcessingRunnerConfig& runnerConfig, 
     mTask->setObjectsManager(mObjectManager);
     mTask->setID(mTaskConfig.id);
     mTask->setName(mTaskConfig.taskName);
-    mTask->setCustomParameters(mTaskConfig.customParameters);
+    mTask->setCustomParameters(mTaskConfig.customParameters, mTaskConfig.activity);
     mTask->setCcdbUrl(mTaskConfig.ccdbUrl);
     mTask->configure(mRunnerConfig.configTree);
   } else {

@@ -46,7 +46,7 @@ LateTaskRunner::LateTaskRunner(const ServicesConfig& servicesConfig, const LateT
 {
 }
 
-void LateTaskRunner::onInit(InitContext& iCtx)
+void LateTaskRunner::onInit(InitContext& iCtx, const Activity& activity)
 {
   // setup publisher
   mObjectsManager = std::make_shared<ObjectsManager>(mTaskConfig.name, mTaskConfig.className, mTaskConfig.detectorName, 0);
@@ -56,6 +56,7 @@ void LateTaskRunner::onInit(InitContext& iCtx)
 
   // init user's task
   mTask->setObjectsManager(mObjectsManager);
+  mTask->setCustomParameters(mTaskConfig.customParameters, activity);
   mTask->initialize(iCtx);
 }
 

@@ -33,13 +33,14 @@ using namespace o2::quality_control;
 namespace o2::quality_control_modules::skeleton
 {
 
-void SkeletonCheck::configure()
+void SkeletonCheck::configure(const Activity& activity)
 {
   // THIS FUNCTION BODY IS AN EXAMPLE. PLEASE REMOVE EVERYTHING YOU DO NOT NEED.
   // This method is called whenever CustomParameters are set.
+  // The activity provides, among others, the run type and the beam type, which allows to pick the right custom parameters.
 
-  // Example of retrieving a custom parameter
-  std::string parameter = mCustomParameters.atOrDefaultValue("myOwnKey1", "default");
+  // Example of retrieving a custom parameter for the current activity (run type and beam type)
+  std::string parameter = mCustomParameters.atOrDefaultValue("myOwnKey1", "default", activity);
 }
 
 Quality SkeletonCheck::check(const quality_control::core::QCInputs& data)

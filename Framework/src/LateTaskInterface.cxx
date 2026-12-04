@@ -51,6 +51,12 @@ void LateTaskInterface::finaliseCCDB(framework::ConcreteDataMatcher& matcher, vo
 {
 }
 */
+void LateTaskInterface::configure(const Activity& activity)
+{
+  // calls the legacy variant, so that user code overriding only that one keeps working
+  configure();
+}
+
 void LateTaskInterface::configure()
 {
   // noop, override it if you want.
