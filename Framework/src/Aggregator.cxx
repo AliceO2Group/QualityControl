@@ -56,7 +56,6 @@ void Aggregator::init()
     mAggregatorInterface->setCustomParameters(mAggregatorConfig.customParameters);
     mAggregatorInterface->setCcdbUrl(mAggregatorConfig.ccdbUrl);
     mAggregatorInterface->setDatabase(mAggregatorConfig.repository);
-    mAggregatorInterface->configure();
   } catch (...) {
     std::string diagnostic = boost::current_exception_diagnostic_information();
     ILOG(Fatal, Ops) << "Unexpected exception, diagnostic information follows: "
