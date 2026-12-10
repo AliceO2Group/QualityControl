@@ -34,9 +34,9 @@ using namespace std;
 namespace o2::quality_control::core
 {
 
-const std::string ObjectsManager::gDrawOptionsKey = "drawOptions";
-const std::string ObjectsManager::gDisplayHintsKey = "displayHints";
-const std::string ObjectsManager::gPaletteKey = "palette";
+const std::string ObjectsManager::gDrawOptionsKey = "qcg_drawOptions";
+const std::string ObjectsManager::gDisplayHintsKey = "qcg_displayHints";
+const std::string ObjectsManager::gPaletteKey = "qcg_palette";
 
 ObjectsManager::ObjectsManager(std::string taskName, std::string taskClass, std::string detectorName, int parallelTaskID)
   : mTaskName(std::move(taskName)), mTaskClass(std::move(taskClass)), mDetectorName(std::move(detectorName))
