@@ -184,7 +184,17 @@ class ObjectsManager
    */
   void setDisplayHint(TObject* obj, const std::string& hints);
 
+  /**
+   * Set the pre-defined color palette to use when drawing this object.
+   * It will be used in the QCG.
+   * @param objectName Name of the object affected by this palette.
+   * @param palette The pre-defined palette index (e.g. kGreyScale=52 or kDarkRainBow=77)
+   */
   void setPalette(const std::string& objectName, int palette);
+
+  /**
+   * See setPalette(const std::string& objectName, int palette);
+   */
   void setPalette(TObject* obj, int palette);
 
   /**
