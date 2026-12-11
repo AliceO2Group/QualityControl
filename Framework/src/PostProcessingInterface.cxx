@@ -33,6 +33,12 @@ void PostProcessingInterface::configure(const boost::property_tree::ptree& confi
 {
 }
 
+void PostProcessingInterface::configure(const core::Activity& activity)
+{
+  // calls the legacy variant, so that user code overriding only that one keeps working
+  configure();
+}
+
 void PostProcessingInterface::configure()
 {
 }

@@ -108,6 +108,7 @@ void AggregatorRunner::init(framework::InitContext& iCtx)
   Bookkeeping::getInstance().init(mRunnerConfig.bookkeepingUrl);
 
   try {
+    const auto activity = computeActivity(iCtx.services(), mRunnerConfig.fallbackActivity);
     initLibraries(); // we have to load libraries before we load ConfigurableParams, otherwise the corresponding ROOT dictionaries won't be found
     // load config params
     if (!ConfigParamGlo::keyValues.empty()) {
@@ -115,7 +116,7 @@ void AggregatorRunner::init(framework::InitContext& iCtx)
     }
     initDatabase();
     initMonitoring();
-    initAggregators();
+    initAggregators(activity);
   } catch (...) {
     ILOG(Fatal) << "Unexpected exception during initialization: "
                 << current_diagnostic(true) << ENDM;
@@ -240,7 +241,7 @@ void AggregatorRunner::initMonitoring()
   mTimer.reset(1000000); // 10 s.
 }
 
-void AggregatorRunner::initAggregators()
+void AggregatorRunner::initAggregators(const core::Activity& activity)
 {
   ILOG(Info, Devel) << "Initialization of the aggregators" << ENDM;
 
@@ -249,7 +250,7 @@ void AggregatorRunner::initAggregators()
     ILOG(Info, Devel) << ">> Aggregator name : " << aggregatorConfig.name << ENDM;
     try {
       auto aggregator = make_shared<Aggregator>(aggregatorConfig);
-      aggregator->init();
+      aggregator->init(activity);
       mUpdatePolicyManager.addPolicy(aggregator->getName(),
                                      aggregator->getUpdatePolicyType(),
                                      aggregator->getObjectsNames(),

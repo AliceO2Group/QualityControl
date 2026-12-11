@@ -33,7 +33,7 @@ class SkeletonCheck : public o2::quality_control::checker::CheckInterface
   ~SkeletonCheck() override = default;
 
   // Override interface
-  void configure() override;
+  void configure(const Activity& activity) override;
   Quality check(const quality_control::core::QCInputs& data) override;
   void beautify(std::shared_ptr<MonitorObject> mo, Quality checkResult = Quality::Null) override;
   void reset() override;

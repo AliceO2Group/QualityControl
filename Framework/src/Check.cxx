@@ -50,13 +50,13 @@ Check::Check(CheckConfig config)
 {
 }
 
-void Check::init()
+void Check::init(const core::Activity& activity)
 {
   try {
     mCheckInterface = root_class_factory::create<CheckInterface>(mCheckConfig.moduleName, mCheckConfig.className);
     mCheckInterface->setName(mCheckConfig.name);
     mCheckInterface->setDatabase(mCheckConfig.repository);
-    mCheckInterface->setCustomParameters(mCheckConfig.customParameters);
+    mCheckInterface->setCustomParameters(mCheckConfig.customParameters, activity);
     mCheckInterface->setCcdbUrl(mCheckConfig.ccdbUrl);
   } catch (...) {
     std::string diagnostic = boost::current_exception_diagnostic_information();

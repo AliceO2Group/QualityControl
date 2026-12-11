@@ -745,13 +745,15 @@ Finally the way to search for a value and only act if it is there is the followi
 
 ### Retrieve the activity in the modules
 
-In a task, the `activity` is provided in `startOfActivity`.
+In a task and a late task, the `activity` is provided in `startOfActivity` and `endOfActivity`.
 
 In a Check, it is returned by `getActivity()`.
 
 In an Aggregator, it is returned by `getActivity()`.
 
-In a postprocessing task, it is available in the objects manager: `getObjectsManager()->getActivity()`
+In a postprocessing task, it is available in the objects manager: `getObjectsManager()->getActivity()`.
+
+For all of the above, the latest known activity is provided to `configure(const Activity& activity)` each time after `mCustomParameters` are updated.
 
 TODO we miss the definition of the datasampling policies
 

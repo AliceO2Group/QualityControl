@@ -64,7 +64,7 @@ class Aggregator
   /**
    * \brief Initialize the aggregator
    */
-  void init();
+  void init(const core::Activity& activity);
 
   o2::quality_control::core::QualityObjectsType aggregate(core::QualityObjectsMapType& qoMap, const core::Activity& defaultActivity = {});
 

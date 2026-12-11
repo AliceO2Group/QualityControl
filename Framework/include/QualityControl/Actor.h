@@ -138,13 +138,14 @@ class Actor
   void init(framework::InitContext& ictx)
   {
     impl::handleExceptions("process", [&] {
-      // we set the fallback activity. fields might get overwritten once runtime values become available
-      mActivity = mServicesConfig.activity;
+      // we set the fallback activity and overwrite its fields with the runtime values which are already available.
+      // some fields (e.g. the run number) might get overwritten again at start.
+      mActivity = computeActivity(ictx.services(), mServicesConfig.activity);
 
       initServices(ictx);
       initDplCallbacks(ictx);
 
-      concreteActor().onInit(ictx);
+      concreteActor().onInit(ictx, mActivity);
     });
   }
 
@@ -157,7 +158,7 @@ class Actor
 
  protected:
   // mandatory methods to be implemented by concrete actor
-  void onInit(framework::InitContext&) = delete;
+  void onInit(framework::InitContext&, const Activity&) = delete;
   void onProcess(framework::ProcessingContext&) = delete;
 
   // mandatory methods to be implemented by concrete actor if specific features are enabled
@@ -210,7 +211,7 @@ class Actor
     static_assert(std::derived_from<ConcreteActor, Actor<ConcreteActor>>);
     // mandatory methods
     static_assert(requires(ConcreteActor& actor, framework::ProcessingContext& pCtx) { { actor.onProcess(pCtx) } -> std::convertible_to<void>; });
-    static_assert(requires(ConcreteActor& actor, framework::InitContext& iCtx) { { actor.onInit(iCtx) } -> std::convertible_to<void>; });
+    static_assert(requires(ConcreteActor& actor, framework::InitContext& iCtx, const Activity& activity) { { actor.onInit(iCtx, activity) } -> std::convertible_to<void>; });
 
     // mandatory if specific features are enabled
     if constexpr (traits::sDetectorSpecific) {

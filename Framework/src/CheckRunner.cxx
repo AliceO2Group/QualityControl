@@ -182,9 +182,11 @@ void CheckRunner::init(framework::InitContext& iCtx)
     iCtx.services().get<CallbackService>().set<CallbackService::Id::Reset>([this]() { reset(); });
     iCtx.services().get<CallbackService>().set<CallbackService::Id::Stop>([this]() { stop(); });
 
+    const auto activity = computeActivity(iCtx.services(), mConfig.fallbackActivity);
+
     updatePolicyManager.reset();
     for (auto& [checkName, check] : mChecks) {
-      check.init();
+      check.init(activity);
       updatePolicyManager.addPolicy(check.getName(), check.getUpdatePolicyType(), check.getObjectsNames(), check.getAllObjectsOption(), false);
     }
   } catch (...) {

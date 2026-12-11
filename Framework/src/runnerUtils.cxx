@@ -96,6 +96,11 @@ std::string computeStringActivityField(framework::ServiceRegistryRef services, c
 
 Activity computeActivity(framework::ServiceRegistryRef services, const Activity& fallbackActivity)
 {
+  // without the device service (e.g. in unit tests or outside of a full DPL device) there is nothing to read from
+  if (!services.active<framework::RawDeviceService>()) {
+    ILOG(Info, Devel) << "RawDeviceService is not available, using the fallback activity" << ENDM;
+    return fallbackActivity;
+  }
   // for a complete list of the properties provided by ECS, see here: https://github.com/AliceO2Group/Control/blob/master/docs/handbook/configuration.md#variables-pushed-to-controlled-tasks
   auto runNumber = computeNumericalActivityField<int>(services, "runNumber", fallbackActivity.mId);
   std::string runType = computeStringActivityField(services, "run_type", fallbackActivity.mType);

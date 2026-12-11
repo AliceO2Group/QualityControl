@@ -96,7 +96,14 @@ class LateTaskInterface : public UserCodeInterface
   /// Invoked at the reset() transition in synchronous mode and during workflow cleanup in asynchronous mode
   virtual void reset() = 0;
 
-  /// \brief Called each time mCustomParameters is updated.
+  /// \brief Configure the object, called each time mCustomParameters is updated (including the first time).
+  ///
+  /// This is the recommended method to override. The activity (e.g. run type and beam type) is provided so that
+  /// the custom parameters for the right run and beam type can be selected, e.g. with mCustomParameters.at("key", activity).
+  virtual void configure(const Activity& activity) override;
+
+  /// \brief Legacy variant of configure(const Activity&), which does not receive the activity.
+  /// It is still called by the default implementation of configure(const Activity&), so existing code keeps working.
   virtual void configure() override;
 
   // Setters and getters

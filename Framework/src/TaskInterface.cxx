@@ -50,6 +50,12 @@ void TaskInterface::finaliseCCDB(framework::ConcreteDataMatcher& matcher, void* 
 {
 }
 
+void TaskInterface::configure(const Activity& activity)
+{
+  // calls the legacy variant, so that user code overriding only that one keeps working
+  configure();
+}
+
 void TaskInterface::configure()
 {
   // noop, override it if you want.
