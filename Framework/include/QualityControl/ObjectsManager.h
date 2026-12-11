@@ -69,6 +69,7 @@ class ObjectsManager
 
   static const std::string gDrawOptionsKey;
   static const std::string gDisplayHintsKey;
+  static const std::string gPaletteKey;
 
   /**
    * Start publishing the object obj, i.e. it will be pushed forward in the workflow at regular intervals.
@@ -182,6 +183,19 @@ class ObjectsManager
    * See setDisplayHint(const std::string& objectName, const std::string& hints).
    */
   void setDisplayHint(TObject* obj, const std::string& hints);
+
+  /**
+   * Set the pre-defined color palette to use when drawing this object.
+   * It will be used in the QCG.
+   * @param objectName Name of the object affected by this palette.
+   * @param palette The pre-defined palette index (e.g. kGreyScale=52 or kDarkRainBow=77)
+   */
+  void setPalette(const std::string& objectName, int palette);
+
+  /**
+   * See setPalette(const std::string& objectName, int palette);
+   */
+  void setPalette(TObject* obj, int palette);
 
   /**
    * Get the number of objects that have been published.
