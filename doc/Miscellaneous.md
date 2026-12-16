@@ -88,6 +88,8 @@ To do so, one can use one of the two following methods.
 * `getObjectsManager()->setDisplayHint(<objectname or pointer>, string& hints)` where
   `hints` is a space-separated list of hints on how to draw the object. E.g. "logz" or "gridy logy".
   Currently supported by QCG: logx, logy, logz, gridx, gridy, gridz.
+* `getObjectsManager()->setPalette(<objectname or pointer>, int palette)` where `palette` is the index of the predefined
+  palette (e.g. kGreyScale=52 or kDarkRainBow=77).
 
 These methods must be called after the objects has been published, i.e. after the call to `getObjectsManager()->startPublishing(<pointer to object>)
 
