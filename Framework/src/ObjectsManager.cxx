@@ -18,7 +18,6 @@
 
 #include "QualityControl/QcInfoLogger.h"
 #include "QualityControl/MonitorObjectCollection.h"
-#include "QualityControl/QCInputsAdapters.h"
 
 #include <Common/Exceptions.h>
 #include <TObjArray.h>
